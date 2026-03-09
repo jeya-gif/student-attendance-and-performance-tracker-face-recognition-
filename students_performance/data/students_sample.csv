@@ -1,0 +1,4 @@
+study_hours,attendance,internal_marks,assignments_completed,pass_fail,risk_level
+4.5,80,70,6,Pass,Medium
+2,50,40,2,Fail,High
+8,95,90,10,Pass,Low

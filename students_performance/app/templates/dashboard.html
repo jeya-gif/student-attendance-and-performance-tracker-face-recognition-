@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Student Performance{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card metric-card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase">Total Predictions</h6>
+        <h3 class="mb-0">{{ stats.total_predictions }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card metric-card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase">Pass</h6>
+        <h3 class="mb-0">{{ stats.result_counts["Pass"] }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card metric-card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase">Fail</h6>
+        <h3 class="mb-0">{{ stats.result_counts["Fail"] }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0">Risk Level Distribution</h6>
+      </div>
+      <div class="card-body">
+        <canvas id="riskChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h6 class="mb-0">Pass / Fail Distribution</h6>
+      </div>
+      <div class="card-body">
+        <canvas id="resultChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white">
+    <h6 class="mb-0">Recent Predictions</h6>
+  </div>
+  <div class="card-body table-responsive">
+    <table class="table table-sm align-middle">
+      <thead>
+        <tr>
+          <th>Study Hours</th>
+          <th>Attendance (%)</th>
+          <th>Internal Marks</th>
+          <th>Assignments</th>
+          <th>Score</th>
+          <th>Outcome</th>
+          <th>Risk Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if stats.recent_predictions %}
+        {% for r in stats.recent_predictions %}
+        <tr>
+          <td>{{ r.study_hours }}</td>
+          <td>{{ r.attendance }}</td>
+          <td>{{ r.internal_marks }}</td>
+          <td>{{ r.assignments_completed }}</td>
+          <td>{{ r.score }}</td>
+          <td>{{ r.pass_fail }}</td>
+          <td>{{ r.risk_level }}</td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-muted text-center">
+            No predictions yet. Submit some records from the Predict page.
+          </td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <!-- Chart.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <script>
+    const DASHBOARD_STATS = {{ stats | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+

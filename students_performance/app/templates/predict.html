@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Student Performance{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-6 mx-auto">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h5 class="mb-0">Student Performance Input</h5>
+      </div>
+      <div class="card-body">
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          <div class="mb-3">
+            <label class="form-label">Study Hours (per day)</label>
+            <input
+              type="number"
+              step="0.1"
+              min="0"
+              max="24"
+              name="study_hours"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Attendance (%)</label>
+            <input
+              type="number"
+              step="0.1"
+              min="0"
+              max="100"
+              name="attendance"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Internal Marks</label>
+            <div class="input-group">
+              <input
+                type="number"
+                step="0.1"
+                min="0"
+                name="internal_obtained"
+                class="form-control"
+                placeholder="Marks obtained"
+                required
+              />
+              <span class="input-group-text">out of</span>
+              <input
+                type="number"
+                step="0.1"
+                min="0"
+                name="internal_total"
+                class="form-control"
+                placeholder="Total marks"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Assignments Completed (out of 7)</label>
+            <input
+              type="number"
+              min="0"
+              max="7"
+              step="1"
+              name="assignments_completed"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">
+            Predict Performance
+          </button>
+        </form>
+      </div>
+    </div>
+
+    {% if result %}
+    <div class="card shadow-sm mt-4">
+      <div class="card-header bg-white">
+        <h5 class="mb-0">Prediction Result</h5>
+      </div>
+      <div class="card-body">
+        <p class="mb-1">
+          <strong>Outcome:</strong> {{ result.pass_fail }}
+        </p>
+        <p class="mb-1">
+          <strong>Risk Level:</strong> {{ result.risk_level }}
+        </p>
+        <p class="mb-0">
+          <strong>Score (0–1):</strong> {{ result.score }}
+        </p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
